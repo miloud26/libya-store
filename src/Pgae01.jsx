@@ -59,10 +59,12 @@ export default function Page01() {
           <Typography component="h1">{product.name}</Typography>
 
           <Box className="price">
-            <span className="old">{product.hashprice} دل</span>
+            <span className="old">
+              {product.hashprice && `${product.hashprice} دل`}
+            </span>
 
             <strong>
-              {product.price} <small>دل</small>
+              <small> {product.price && `${product.price} دل`}</small>
             </strong>
           </Box>
         </Box>

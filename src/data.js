@@ -218,4 +218,26 @@ export const data = [
     description:
       "امنح طفلك أوقاتاً مليئة بالمرح واللعب مع أرجوحة الأطفال ذات المقعد الأخضر المريح والحبال الصفراء الطويلة",
   },
+  {
+    id: "l-10",
+    name: "كرسي الصلاة المريح لكبار السن",
+    slug: "",
+    phone: "",
+    hashprice: "",
+    price: "",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/10/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/10/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    // Optional fields used by the store pages (homepage, /products, cards).
+    // They are additive only — the product page and the order flow never read
+    // them, so the existing behaviour is unchanged.
+    category: "ألعاب الأطفال",
+    featured: true,
+    badge: "",
+    description:
+      "وفر الراحة لوالديك أثناء الصلاة مع كرسي صلاة بتصميم عملي وأنيق ❤️",
+  },
 ];

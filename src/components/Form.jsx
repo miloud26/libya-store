@@ -460,51 +460,54 @@ function Form({ id }) {
                     }}
                   ></Typography>
                 )}
-                <Box
-                  sx={{
-                    width: "100%",
-                    mt: 2,
-                    mb: 2,
-                    p: 2,
-                    boxSizing: "border-box",
-                    backgroundColor: "#f8f8f8",
-                    border: "1px solid #e5e5e5",
-                    borderRadius: "10px",
-                    direction: "rtl",
-                  }}
-                >
-                  <Box>
-                    <div
-                      dir="rtl"
-                      style={{
-                        boxSizing: "border-box",
-                        width: "100%",
-                        margin: "0 0 10px",
-                        padding: "12px 14px",
-                        background: "#f7f7f7",
-                        border: "1px solid #e2e2e2",
-                        borderRadius: "10px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        gap: "8px",
-                        fontFamily: "Arial, sans-serif",
-                        textAlign: "center",
-                        color: "#222",
-                        animation: "softZoom 1.1s ease-in-out infinite",
-                      }}
-                    >
-                      <span style={{ fontSize: "19px" }}>🎁</span>
-                      <span style={{ fontSize: "14px", lineHeight: 1.7 }}>
-                        عند طلب{" "}
-                        <strong style={{ fontSize: "16px" }}>كمية 2</strong>{" "}
-                        <span style={{ color: "#16803c", fontWeight: 700 }}>
-                          التوصيل مجاني!
+                {id === "l-10" ? (
+                  ""
+                ) : (
+                  <Box
+                    sx={{
+                      width: "100%",
+                      mt: 2,
+                      mb: 2,
+                      p: 2,
+                      boxSizing: "border-box",
+                      backgroundColor: "#f8f8f8",
+                      border: "1px solid #e5e5e5",
+                      borderRadius: "10px",
+                      direction: "rtl",
+                    }}
+                  >
+                    <Box>
+                      <div
+                        dir="rtl"
+                        style={{
+                          boxSizing: "border-box",
+                          width: "100%",
+                          margin: "0 0 10px",
+                          padding: "12px 14px",
+                          background: "#f7f7f7",
+                          border: "1px solid #e2e2e2",
+                          borderRadius: "10px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          fontFamily: "Arial, sans-serif",
+                          textAlign: "center",
+                          color: "#222",
+                          animation: "softZoom 1.1s ease-in-out infinite",
+                        }}
+                      >
+                        <span style={{ fontSize: "19px" }}>🎁</span>
+                        <span style={{ fontSize: "14px", lineHeight: 1.7 }}>
+                          عند طلب{" "}
+                          <strong style={{ fontSize: "16px" }}>كمية 2</strong>{" "}
+                          <span style={{ color: "#16803c", fontWeight: 700 }}>
+                            التوصيل مجاني!
+                          </span>
                         </span>
-                      </span>
 
-                      <style>
-                        {`
+                        <style>
+                          {`
       @keyframes softZoom {
         0%, 100% {
           transform: scale(1);
@@ -514,43 +517,43 @@ function Form({ id }) {
         }
       }
     `}
-                      </style>
-                    </div>
-                  </Box>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      py: 1,
-                      fontSize: "15px",
-                      color: "#555",
-                    }}
-                  >
-                    <span>سعر المنتج</span>
-                    <strong style={{ color: "#222", fontWeight: 600 }}>
-                      {product.price} دل
-                    </strong>
-                  </Box>
+                        </style>
+                      </div>
+                    </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        py: 1,
+                        fontSize: "15px",
+                        color: "#555",
+                      }}
+                    >
+                      <span>سعر المنتج</span>
+                      <strong style={{ color: "#222", fontWeight: 600 }}>
+                        {product.price} دل
+                      </strong>
+                    </Box>
 
-                  <Box
-                    sx={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      py: 1,
-                      fontSize: "15px",
-                      color: "#555",
-                    }}
-                  >
-                    <span>سعر التوصيل</span>
-                    <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
-                      {/*+quantity === 1 ? product.delevery : 0*/} على حسب
-                      المنطقة
-                    </strong>
-                  </Box>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        py: 1,
+                        fontSize: "15px",
+                        color: "#555",
+                      }}
+                    >
+                      <span>سعر التوصيل</span>
+                      <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
+                        {/*+quantity === 1 ? product.delevery : 0*/} على حسب
+                        المنطقة
+                      </strong>
+                    </Box>
 
-                  {/* <Box
+                    {/* <Box
                     sx={{
                       display: "flex",
                       justifyContent: "space-between",
@@ -570,7 +573,8 @@ function Form({ id }) {
                       دل{" "}
                     </strong>
                   </Box> */}
-                </Box>
+                  </Box>
+                )}
                 <Box
                   sx={{
                     marginTop: "18px",
