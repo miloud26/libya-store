@@ -3,9 +3,11 @@ import { ShoppingCart } from "@mui/icons-material";
 import Form from "./components/Form";
 import { data } from "./data";
 import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 export default function LandingPage01() {
-  const product = data.find((item) => item.id === "l-1");
+  const { id } = useParams();
+  const product = data.find((item) => item.id === (id || "l-1")) || data[0];
   const [showBtn, setShowBtn] = useState(false);
 
   useEffect(() => {
@@ -43,7 +45,6 @@ export default function LandingPage01() {
           className="art-lqip"
           sx={{
             width: "100%",
-            aspectRatio: "1080 / 9720",
           }}
         >
           <img
@@ -66,18 +67,16 @@ export default function LandingPage01() {
       </Box>
 
       <Box width="100%" className="hero" display="flex" justifyContent="center">
-        <Box width="100%" className="details">
-          <Box
-            width="100%"
-            className="price"
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-          >
-            <span className="old">{product.hashprice} دج</span>
+        <Box className="details">
+          <Typography component="h1">{product.name}</Typography>
+
+          <Box className="price">
+            <span className="old">
+              {product.hashprice && `${product.hashprice} دل`}
+            </span>
 
             <strong>
-              {product.price} <small>دج</small>
+              <small> {product.price && `${product.price} دل`}</small>
             </strong>
           </Box>
         </Box>
