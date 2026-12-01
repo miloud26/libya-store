@@ -240,4 +240,26 @@ export const data = [
     description:
       "وفر الراحة لوالديك أثناء الصلاة مع كرسي صلاة بتصميم عملي وأنيق ❤️",
   },
+  {
+    id: "l-11",
+    name: "حامل تجفيف الملابس",
+    slug: "",
+    phone: "",
+    hashprice: "349",
+    price: "299",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/11/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/11/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    // Optional fields used by the store pages (homepage, /products, cards).
+    // They are additive only — the product page and the order flow never read
+    // them, so the existing behaviour is unchanged.
+    category: "أدوات منزلية",
+    featured: true,
+    badge: "",
+    description:
+      "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
+  },
 ];
