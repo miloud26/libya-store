@@ -6,7 +6,7 @@ import ProductGrid from "../components/ProductGrid";
 import CategorySection from "../components/CategorySection";
 import WhyUs from "../components/WhyUs";
 import CTASection from "../components/CTASection";
-
+//ok
 function Home() {
   const products = data.filter((product) => product.id);
   const featured = products.filter((product) => product.featured);
