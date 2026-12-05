@@ -98,7 +98,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/04/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/04/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    url: "https://script.google.com/macros/s/AKfycbyPTE4YYFIrfl6nsYBBz9rSbEnbGv2gAZZDlGQfYLOQHDonFOEm0JnIoRj4RhvIju7yAg/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -108,28 +108,7 @@ export const data = [
     description:
       "حضّري كويرات اللحم بشكل دائري ومتناسق وبحجم متقارب، مع توفير الوقت والمجهود في تحضير الكفتة والشوربة ووصفاتك المفضلة.",
   },
-  {
-    id: "l-5",
-    name: "ملقط ومصفاة 2 في 1 للمطبخ",
-    slug: "",
-    phone: "",
-    hashprice: "140",
-    price: "109",
-    delevery: "0",
-    clr: [],
-    size: [],
-    descImag1: `${process.env.PUBLIC_URL}/images/05/desc.webp`,
-    themImg: `${process.env.PUBLIC_URL}/images/05/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycby-EiweIoJNfcDqVtDSkMcraqA5z49jt5BogmvCk11bJJ9GGUN0wYIjkW7vqkVj0t0mVA/exec",
-    // Optional fields used by the store pages (homepage, /products, cards).
-    // They are additive only — the product page and the order flow never read
-    // them, so the existing behaviour is unchanged.
-    category: "أدوات المطبخ",
-    featured: true,
-    badge: "الأكثر طلباً",
-    description:
-      "سهّلي إخراج المقليات وصفّي الزيت الزايد بسهولة بأداة عملية تجمع بين الملقط والمصفاة في تصميم واحد من الستانلس ستيل.",
-  },
+
   {
     id: "l-6",
     name: "جيلي رجالي أنيق",
@@ -186,7 +165,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/08/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/08/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    url: "https://script.google.com/macros/s/AKfycbyPTE4YYFIrfl6nsYBBz9rSbEnbGv2gAZZDlGQfYLOQHDonFOEm0JnIoRj4RhvIju7yAg/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -196,28 +175,7 @@ export const data = [
     description:
       "نظارات قراءة أنيقة بإطار معدني فضي وعدسات تساعد على حجب الضوء الأزرق، بتصميم قابل للطي وخفيف الوزن، تأتي مع علبة عملية للحفظ والتنقل. متوفرة بدرجات قراءة متعددة من +100 إلى +400.",
   },
-  {
-    id: "l-9",
-    name: "أرجوحة أطفال",
-    slug: "",
-    phone: "",
-    hashprice: "370",
-    price: "310",
-    delevery: "0",
-    clr: [],
-    size: [],
-    descImag1: `${process.env.PUBLIC_URL}/images/09/desc.webp`,
-    themImg: `${process.env.PUBLIC_URL}/images/09/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
-    // Optional fields used by the store pages (homepage, /products, cards).
-    // They are additive only — the product page and the order flow never read
-    // them, so the existing behaviour is unchanged.
-    category: "ألعاب الأطفال",
-    featured: true,
-    badge: "",
-    description:
-      "امنح طفلك أوقاتاً مليئة بالمرح واللعب مع أرجوحة الأطفال ذات المقعد الأخضر المريح والحبال الصفراء الطويلة",
-  },
+
   {
     id: "l-10",
     name: "كرسي الصلاة المريح لكبار السن",
@@ -230,7 +188,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/10/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/10/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    url: "https://script.google.com/macros/s/AKfycbyPTE4YYFIrfl6nsYBBz9rSbEnbGv2gAZZDlGQfYLOQHDonFOEm0JnIoRj4RhvIju7yAg/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -252,7 +210,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/11/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/11/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbwNU_6_OCP7mKNpwcfTOw1sgn8HodRwZ-brbOt8tS4NNj-r0eYTY1Qij3kx7_f4UGqmOw/exec",
+    url: "https://script.google.com/macros/s/AKfycbyPTE4YYFIrfl6nsYBBz9rSbEnbGv2gAZZDlGQfYLOQHDonFOEm0JnIoRj4RhvIju7yAg/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
