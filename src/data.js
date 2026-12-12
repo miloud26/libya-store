@@ -134,7 +134,7 @@ export const data = [
   {
     id: "l-7",
     name: "جيلي رجالي أنيق",
-    slug: "",
+    slug: "يتلبس على جهتين 2 في 1",
     phone: "",
     hashprice: "269",
     price: "199",

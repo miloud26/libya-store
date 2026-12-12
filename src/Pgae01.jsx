@@ -57,6 +57,14 @@ export default function Page01() {
 
         <Box className="details">
           <Typography component="h1">{product.name}</Typography>
+          <Typography
+            sx={{
+              fontWeight: "bold",
+              fontSize: "22px",
+            }}
+          >
+            {product.slug}
+          </Typography>
 
           <Box className="price">
             <span className="old">
