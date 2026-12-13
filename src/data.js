@@ -226,7 +226,7 @@ export const data = [
     slug: "مكون من قطعتين",
     phone: "",
     hashprice: "369",
-    price: "319",
+    price: "320",
     delevery: "0",
     clr: [],
     size: [],
