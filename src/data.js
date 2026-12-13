@@ -220,4 +220,26 @@ export const data = [
     description:
       "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
   },
+  {
+    id: "l-12",
+    name: "طقم ليبي ملكي",
+    slug: "مكون من قطعتين",
+    phone: "",
+    hashprice: "369",
+    price: "319",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/12/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/12/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbyPTE4YYFIrfl6nsYBBz9rSbEnbGv2gAZZDlGQfYLOQHDonFOEm0JnIoRj4RhvIju7yAg/exec",
+    // Optional fields used by the store pages (homepage, /products, cards).
+    // They are additive only — the product page and the order flow never read
+    // them, so the existing behaviour is unchanged.
+    category: "أزياء نسائية راقية",
+    featured: true,
+    badge: "",
+    description:
+      "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
+  },
 ];

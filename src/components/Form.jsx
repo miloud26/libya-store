@@ -460,7 +460,7 @@ function Form({ id }) {
                     }}
                   ></Typography>
                 )}
-                {id === "l-10" ? (
+                {id === "l-10" || id === "l-12" ? (
                   ""
                 ) : (
                   <Box
