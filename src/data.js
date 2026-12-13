@@ -223,7 +223,7 @@ export const data = [
   {
     id: "l-12",
     name: "طقم ليبي ملكي",
-    slug: "مكون من قطعتين",
+    slug: "مكون من قطعتين + وشاح كهدية",
     phone: "",
     hashprice: "369",
     price: "320",
