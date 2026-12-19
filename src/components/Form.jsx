@@ -216,6 +216,10 @@ function Form({ id }) {
         selectedOffer === "bundle" ? "02 + 01 مجاناً" : "01",
       );
 
+      formData.append("variant", [color, size].filter(Boolean).join("/"));
+      formData.append("price", String(productsPrice));
+      formData.append("deleveryPrice", String(deliveryPrice));
+      formData.append("total", String(productsPrice + deliveryPrice));
       formData.append("prix", String(productsPrice + deliveryPrice));
 
       const response = await fetch(url, {
