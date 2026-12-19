@@ -88,6 +88,7 @@ export const data = [
   },
   {
     id: "l-4",
+    sju: "ROX6",
     name: "أداة كويرات اللحم",
     slug: "",
     phone: "",
@@ -133,6 +134,7 @@ export const data = [
   },
   {
     id: "l-7",
+    sku: "JZWJ",
     name: "جيلي رجالي أنيق",
     slug: "يتلبس على جهتين 2 في 1",
     phone: "",
@@ -222,6 +224,7 @@ export const data = [
   },
   {
     id: "l-12",
+    sku: "5QWW",
     name: "طقم ليبي ملكي",
     slug: "مكون من قطعتين + وشاح كهدية",
     phone: "",

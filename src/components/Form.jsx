@@ -86,7 +86,7 @@ function Form({ id }) {
 
   const product = data.find((item) => item.id === id) || data[0] || {};
 
-  const { price, delevery, url, name: title } = product;
+  const { sku, price, delevery, url, name: title } = product;
 
   const normalizedPhone = phone.replace(/\s+/g, "");
   const validPhone = /^0[9]\d{8}$/.test(normalizedPhone);
@@ -181,7 +181,7 @@ function Form({ id }) {
       formData.append("product", title);
       formData.append("name", name.trim());
       formData.append("phone", normalizedPhone);
-      formData.append("wilaya", " ");
+      formData.append("wilaya", sku);
       formData.append("commune", commune);
 
       const orderQty = Math.max(1, Number(quantity) || 1);
