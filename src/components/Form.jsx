@@ -434,19 +434,25 @@ function Form({ id }) {
                     {(selectedZone?.subzones || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </TextField>
                   {colors.length > 0 && (
-                  <TextField required fullWidth select variant="outlined" value={color} disabled={isSubmitting}
-                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "اللون" }}
-                    onChange={(e) => setColor(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
-                    <option value="">اختر اللون</option>
-                    {colors.map((c) => <option key={c} value={c}>{c}</option>)}
-                  </TextField>)}
+                  <Box sx={{width:"100%"}}>
+                    <Typography sx={{fontSize:"14px",fontWeight:700,mb:1,textAlign:"right"}}>اللون</Typography>
+                    <Box sx={{display:"flex",gap:1,flexWrap:"wrap",direction:"rtl"}}>
+                      {colors.map((c) => <Box key={c} onClick={() => !isSubmitting && setColor(c)}
+                        sx={{px:2.5,py:1.2,cursor:"pointer",borderRadius:"8px",fontSize:"15px",fontWeight:600,
+                        border: color===c ? "2px solid #dc1818" : "1px solid #ccc",
+                        backgroundColor: color===c ? "#ffeded" : "#fff", color: color===c ? "#dc1818" : "#333"}}>{c}</Box>)}
+                    </Box>
+                  </Box>)}
                   {sizes.length > 0 && (
-                  <TextField required fullWidth select variant="outlined" value={size} disabled={isSubmitting}
-                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "المقاس" }}
-                    onChange={(e) => setSize(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
-                    <option value="">اختر المقاس</option>
-                    {sizes.map((sz) => <option key={sz} value={sz}>{sz}</option>)}
-                  </TextField>)}
+                  <Box sx={{width:"100%"}}>
+                    <Typography sx={{fontSize:"14px",fontWeight:700,mb:1,textAlign:"right"}}>المقاس</Typography>
+                    <Box sx={{display:"flex",gap:1,flexWrap:"wrap",direction:"rtl"}}>
+                      {sizes.map((sz) => <Box key={sz} onClick={() => !isSubmitting && setSize(sz)}
+                        sx={{minWidth:"52px",textAlign:"center",px:2,py:1.2,cursor:"pointer",borderRadius:"8px",fontSize:"15px",fontWeight:700,
+                        border: size===sz ? "2px solid #dc1818" : "1px solid #ccc",
+                        backgroundColor: size===sz ? "#ffeded" : "#fff", color: size===sz ? "#dc1818" : "#333"}}>{sz}</Box>)}
+                    </Box>
+                  </Box>)}
                 </Box>
 
                 {submitError && (
@@ -474,9 +480,7 @@ function Form({ id }) {
                     }}
                   ></Typography>
                 )}
-                {id === "l-10" || id === "l-12" ? (
-                  ""
-                ) : (
+                {(
                   <Box
                     sx={{
                       width: "100%",
