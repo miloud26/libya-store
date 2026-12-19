@@ -421,15 +421,15 @@ function Form({ id }) {
                   />
 
                   <TextField required fullWidth select variant="outlined" value={wilayaId} disabled={isSubmitting}
-                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "الولاية" }}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "المنطقة" }}
                     onChange={(e) => { setWilayaId(e.target.value); setCommuneId(""); }} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
-                    <option value="">اختر الولاية</option>
+                    <option value="">اختر المنطقة</option>
                     {zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
                   </TextField>
                   <TextField required fullWidth select variant="outlined" value={communeId} disabled={isSubmitting || !selectedZone}
-                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "البلدية" }}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "المنطقة الفرعية" }}
                     onChange={(e) => setCommuneId(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
-                    <option value="">اختر البلدية</option>
+                    <option value="">اختر المنطقة الفرعية</option>
                     {(selectedZone?.subzones || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </TextField>
                   {colors.length > 0 && (
