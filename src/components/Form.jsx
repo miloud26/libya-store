@@ -205,7 +205,7 @@ function Form({ id }) {
           ? Number(price) * 2 * orderQty
           : Number(price) * orderQty;
 
-      const deliveryPrice = selectedCommune?.fee != null
+      const deliveryPrice = productQty >= 2 ? 0 : selectedCommune?.fee != null
         ? Number(selectedCommune.fee)
         : delevery.trim() !== "" && !isNaN(Number(delevery)) ? Number(delevery) : 0;
 
@@ -599,14 +599,14 @@ function Form({ id }) {
                     >
                       <span>سعر التوصيل</span>
                       <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
-{selectedCommune?.fee != null ? `${selectedCommune.fee} دل` : ""}
+{(Math.max(1, Number(quantity) || 1) >= 2) ? "0 دل" : selectedCommune?.fee != null ? `${selectedCommune.fee} دل` : ""}
                       </strong>
                     </Box>
 
                     {selectedCommune?.fee != null && (
                     <Box sx={{display:"flex",justifyContent:"space-between",alignItems:"center",mt:1,pt:1.5,borderTop:"1px solid #ddd",fontSize:"18px",fontWeight:700}}>
                       <span>المجموع الكلي</span>
-                      <strong style={{fontSize:"21px",fontWeight:800}}>{Number(product.price) * Math.max(1, Number(quantity) || 1) + Number(selectedCommune.fee)} دل</strong>
+                      <strong style={{fontSize:"21px",fontWeight:800}}>{Number(product.price) * Math.max(1, Number(quantity) || 1) + (Math.max(1, Number(quantity) || 1) >= 2 ? 0 : Number(selectedCommune.fee))} دل</strong>
                     </Box>)}
                     {/* <Box
                     sx={{
