@@ -73,7 +73,7 @@ function Form({ id }) {
   const [communeId, setCommuneId] = useState("");
   const zones = deliveryZones.zones || [];
   const selectedZone = zones.find((z) => String(z.id) === String(wilayaId));
-  const selectedCommune = selectedZone?.communes.find((c) => String(c.id) === String(communeId));
+  const selectedCommune = selectedZone?.subzones.find((c) => String(c.id) === String(communeId));
   const commune = selectedCommune ? `${selectedZone.name} - ${selectedCommune.name}` : "";
 
   const [color, setColor] = useState("");
@@ -431,7 +431,7 @@ function Form({ id }) {
                     SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "البلدية" }}
                     onChange={(e) => setCommuneId(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
                     <option value="">اختر البلدية</option>
-                    {(selectedZone?.communes || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    {(selectedZone?.subzones || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </TextField>
                   {colors.length > 0 && (
                   <TextField required fullWidth select variant="outlined" value={color} disabled={isSubmitting}
