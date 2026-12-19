@@ -76,6 +76,8 @@ function Form({ id }) {
   const selectedCommune = selectedZone?.communes.find((c) => String(c.id) === String(communeId));
   const commune = selectedCommune ? `${selectedZone.name} - ${selectedCommune.name}` : "";
 
+  const [color, setColor] = useState("");
+  const [size, setSize] = useState("");
   const [quantity, setQuantity] = useState("1");
   const [selectedOffer /*setSelectedOffer*/] = useState("single");
 
@@ -97,7 +99,10 @@ function Form({ id }) {
   const normalizedPhone = phone.replace(/\s+/g, "");
   const validPhone = /^0[9]\d{8}$/.test(normalizedPhone);
   const correctNumber = Boolean(normalizedPhone) && !validPhone;
-  const isFormValid = validPhone && Boolean(name.trim()) && Boolean(commune);
+  const colors = Array.isArray(product.clr) ? product.clr : [];
+  const sizes = Array.isArray(product.size) ? product.size : [];
+  const isFormValid = validPhone && Boolean(name.trim()) && Boolean(commune)
+    && (!colors.length || Boolean(color)) && (!sizes.length || Boolean(size));
 
   useEffect(() => {
     const lastOrderTime = localStorage.getItem("lastOrderTime");
@@ -189,6 +194,8 @@ function Form({ id }) {
       formData.append("phone", normalizedPhone);
       formData.append("wilaya", selectedZone?.name || sku);
       formData.append("commune", commune);
+      if (colors.length) formData.append("color", color);
+      if (sizes.length) formData.append("size", size);
 
       const orderQty = Math.max(1, Number(quantity) || 1);
 
@@ -426,6 +433,20 @@ function Form({ id }) {
                     <option value="">اختر البلدية</option>
                     {(selectedZone?.communes || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </TextField>
+                  {colors.length > 0 && (
+                  <TextField required fullWidth select variant="outlined" value={color} disabled={isSubmitting}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "اللون" }}
+                    onChange={(e) => setColor(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
+                    <option value="">اختر اللون</option>
+                    {colors.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </TextField>)}
+                  {sizes.length > 0 && (
+                  <TextField required fullWidth select variant="outlined" value={size} disabled={isSubmitting}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "المقاس" }}
+                    onChange={(e) => setSize(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
+                    <option value="">اختر المقاس</option>
+                    {sizes.map((sz) => <option key={sz} value={sz}>{sz}</option>)}
+                  </TextField>)}
                 </Box>
 
                 {submitError && (

@@ -9,6 +9,7 @@ function StoreLayout() {
   // React Router does not scroll to #anchors on client-side navigation.
   useEffect(() => {
     if (!location.hash) {
+      window.scrollTo(0, 0);
       return;
     }
 
