@@ -438,7 +438,7 @@ function Form({ id }) {
                     <Typography sx={{fontSize:"14px",fontWeight:700,mb:1,textAlign:"right"}}>اللون</Typography>
                     <Box sx={{display:"flex",gap:1,flexWrap:"wrap",direction:"rtl"}}>
                       {colors.map((c) => <Box key={c} onClick={() => !isSubmitting && setColor(c)}
-                        sx={{px:2.5,py:1.2,cursor:"pointer",borderRadius:"8px",fontSize:"15px",fontWeight:600,
+                        sx={{px:2.5,py:1.2,cursor:"pointer",borderRadius:"12px",fontSize:"15px",fontWeight:700,transition:"all .15s ease",boxShadow: color===c ? "0 4px 14px rgba(220,24,24,.18)" : "0 1px 3px rgba(0,0,0,.06)",
                         border: color===c ? "2px solid #dc1818" : "1px solid #ccc",
                         backgroundColor: color===c ? "#ffeded" : "#fff", color: color===c ? "#dc1818" : "#333"}}>{c}</Box>)}
                     </Box>
@@ -448,7 +448,7 @@ function Form({ id }) {
                     <Typography sx={{fontSize:"14px",fontWeight:700,mb:1,textAlign:"right"}}>المقاس</Typography>
                     <Box sx={{display:"flex",gap:1,flexWrap:"wrap",direction:"rtl"}}>
                       {sizes.map((sz) => <Box key={sz} onClick={() => !isSubmitting && setSize(sz)}
-                        sx={{minWidth:"52px",textAlign:"center",px:2,py:1.2,cursor:"pointer",borderRadius:"8px",fontSize:"15px",fontWeight:700,
+                        sx={{minWidth:"52px",textAlign:"center",px:2,py:1.2,cursor:"pointer",borderRadius:"12px",fontSize:"16px",fontWeight:800,transition:"all .15s ease",boxShadow: size===sz ? "0 4px 14px rgba(220,24,24,.18)" : "0 1px 3px rgba(0,0,0,.06)",
                         border: size===sz ? "2px solid #dc1818" : "1px solid #ccc",
                         backgroundColor: size===sz ? "#ffeded" : "#fff", color: size===sz ? "#dc1818" : "#333"}}>{sz}</Box>)}
                     </Box>
@@ -600,7 +600,7 @@ function Form({ id }) {
                     >
                       <span>سعر التوصيل</span>
                       <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
-{selectedCommune?.fee != null ? `${selectedCommune.fee} دل` : "على حسب المنطقة"}
+{selectedCommune?.fee != null ? `${selectedCommune.fee} دل` : ""}
                       </strong>
                     </Box>
 
