@@ -74,7 +74,7 @@ function Form({ id }) {
   const zones = deliveryZones.zones || [];
   const selectedZone = zones.find((z) => String(z.id) === String(wilayaId));
   const selectedCommune = selectedZone?.subzones.find((c) => String(c.id) === String(communeId));
-  const commune = selectedCommune ? `${selectedZone.name} - ${selectedCommune.name}` : "";
+  const commune = selectedCommune ? selectedCommune.name : "";
 
   const [color, setColor] = useState("");
   const [size, setSize] = useState("");
@@ -206,8 +206,8 @@ function Form({ id }) {
           ? Number(price) * 2 * orderQty
           : Number(price) * orderQty;
 
-      const deliveryPrice = selectedCommune?.deliveryFee != null
-        ? Number(selectedCommune.deliveryFee)
+      const deliveryPrice = selectedCommune?.fee != null
+        ? Number(selectedCommune.fee)
         : delevery.trim() !== "" && !isNaN(Number(delevery)) ? Number(delevery) : 0;
 
       formData.append("quantity", productQty.toString());
@@ -596,14 +596,14 @@ function Form({ id }) {
                     >
                       <span>سعر التوصيل</span>
                       <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
-{selectedCommune?.deliveryFee != null ? `${selectedCommune.deliveryFee} دل` : "على حسب المنطقة"}
+{selectedCommune?.fee != null ? `${selectedCommune.fee} دل` : "على حسب المنطقة"}
                       </strong>
                     </Box>
 
-                    {selectedCommune?.deliveryFee != null && (
+                    {selectedCommune?.fee != null && (
                     <Box sx={{display:"flex",justifyContent:"space-between",alignItems:"center",mt:1,pt:1.5,borderTop:"1px solid #ddd",fontSize:"18px",fontWeight:700}}>
                       <span>المجموع الكلي</span>
-                      <strong style={{fontSize:"21px",fontWeight:800}}>{Number(product.price) * Math.max(1, Number(quantity) || 1) + Number(selectedCommune.deliveryFee)} دل</strong>
+                      <strong style={{fontSize:"21px",fontWeight:800}}>{Number(product.price) * Math.max(1, Number(quantity) || 1) + Number(selectedCommune.fee)} دل</strong>
                     </Box>)}
                     {/* <Box
                     sx={{
