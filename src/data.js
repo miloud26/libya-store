@@ -88,7 +88,7 @@ export const data = [
   },
   {
     id: "l-4",
-    sju: "ROX6",
+    sku: "ROX6",
     name: "أداة كويرات اللحم",
     slug: "",
     phone: "",
