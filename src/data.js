@@ -99,7 +99,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/04/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/04/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -145,7 +145,7 @@ export const data = [
     size: ["M", "L", "XL", "2XL"],
     descImag1: `${process.env.PUBLIC_URL}/images/07/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/07/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -167,7 +167,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/08/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/08/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -190,7 +190,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/10/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/10/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -212,7 +212,7 @@ export const data = [
     size: [],
     descImag1: `${process.env.PUBLIC_URL}/images/11/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/11/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
@@ -235,7 +235,7 @@ export const data = [
     size: ["1", "2", "3", "4"],
     descImag1: `${process.env.PUBLIC_URL}/images/12/desc.webp`,
     themImg: `${process.env.PUBLIC_URL}/images/12/th.webp`,
-    url: "https://script.google.com/macros/s/AKfycbxVwBGBtw_oE7Y8bG0TngS4DAsaYAnf4mkq9_0Wl9FzESm5LBrlqB_CMK1JwhKfKkFSkw/exec",
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
