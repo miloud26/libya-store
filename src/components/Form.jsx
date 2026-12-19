@@ -101,8 +101,7 @@ function Form({ id }) {
   const correctNumber = Boolean(normalizedPhone) && !validPhone;
   const colors = Array.isArray(product.clr) ? product.clr : [];
   const sizes = Array.isArray(product.size) ? product.size : [];
-  const isFormValid = validPhone && Boolean(name.trim()) && Boolean(commune)
-    && (!colors.length || Boolean(color)) && (!sizes.length || Boolean(size));
+  const isFormValid = validPhone && Boolean(name.trim()) && Boolean(wilayaId) && Boolean(commune);
 
   useEffect(() => {
     const lastOrderTime = localStorage.getItem("lastOrderTime");
