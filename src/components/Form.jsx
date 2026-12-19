@@ -4,6 +4,7 @@ import { Box, Typography, TextField, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { data } from "../data.js";
 import { confirmOrder } from "../confirmedOrder.js";
+import deliveryZones from "../deliveryZones.json";
 
 // Google Apps Script always answers with HTTP 200, even when the request was
 // rejected (unknown function, thrown exception, missing permission, ...).
@@ -68,7 +69,12 @@ const orderWasSaved = async (response) => {
 function Form({ id }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [commune, setCommune] = useState("");
+  const [wilayaId, setWilayaId] = useState("");
+  const [communeId, setCommuneId] = useState("");
+  const zones = deliveryZones.zones || [];
+  const selectedZone = zones.find((z) => String(z.id) === String(wilayaId));
+  const selectedCommune = selectedZone?.communes.find((c) => String(c.id) === String(communeId));
+  const commune = selectedCommune ? `${selectedZone.name} - ${selectedCommune.name}` : "";
 
   const [quantity, setQuantity] = useState("1");
   const [selectedOffer /*setSelectedOffer*/] = useState("single");
@@ -181,7 +187,7 @@ function Form({ id }) {
       formData.append("product", title);
       formData.append("name", name.trim());
       formData.append("phone", normalizedPhone);
-      formData.append("wilaya", sku);
+      formData.append("wilaya", selectedZone?.name || sku);
       formData.append("commune", commune);
 
       const orderQty = Math.max(1, Number(quantity) || 1);
@@ -193,10 +199,9 @@ function Form({ id }) {
           ? Number(price) * 2 * orderQty
           : Number(price) * orderQty;
 
-      const deliveryPrice =
-        delevery.trim() !== "" && !isNaN(Number(delevery))
-          ? Number(delevery)
-          : 0;
+      const deliveryPrice = selectedCommune?.deliveryFee != null
+        ? Number(selectedCommune.deliveryFee)
+        : delevery.trim() !== "" && !isNaN(Number(delevery)) ? Number(delevery) : 0;
 
       formData.append("quantity", productQty.toString());
 
@@ -409,30 +414,18 @@ function Form({ id }) {
                     }}
                   />
 
-                  <TextField
-                    required
-                    fullWidth
-                    variant="outlined"
-                    placeholder="العنوان الكامل"
-                    value={commune}
-                    disabled={isSubmitting}
-                    inputProps={{
-                      dir: "rtl",
-                      "aria-label": "العنوان الكامل",
-                    }}
-                    onChange={(e) => setCommune(e.target.value)}
-                    sx={{
-                      "& .MuiOutlinedInput-root": {
-                        height: "50px",
-                        borderRadius: "3px",
-                        fontSize: "14px",
-                      },
-                      "& input::placeholder": {
-                        opacity: 1,
-                        color: "#b7b7b7",
-                      },
-                    }}
-                  />
+                  <TextField required fullWidth select variant="outlined" value={wilayaId} disabled={isSubmitting}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "الولاية" }}
+                    onChange={(e) => { setWilayaId(e.target.value); setCommuneId(""); }} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
+                    <option value="">اختر الولاية</option>
+                    {zones.map((z) => <option key={z.id} value={z.id}>{z.name}</option>)}
+                  </TextField>
+                  <TextField required fullWidth select variant="outlined" value={communeId} disabled={isSubmitting || !selectedZone}
+                    SelectProps={{ native: true }} inputProps={{ dir: "rtl", "aria-label": "البلدية" }}
+                    onChange={(e) => setCommuneId(e.target.value)} sx={{"& .MuiOutlinedInput-root":{height:"50px",borderRadius:"3px",fontSize:"14px"}}}>
+                    <option value="">اختر البلدية</option>
+                    {(selectedZone?.communes || []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </TextField>
                 </Box>
 
                 {submitError && (
@@ -582,11 +575,15 @@ function Form({ id }) {
                     >
                       <span>سعر التوصيل</span>
                       <strong style={{ color: "#dc1818", fontWeight: "bold" }}>
-                        {/*+quantity === 1 ? product.delevery : 0*/} على حسب
-                        المنطقة
+{selectedCommune?.deliveryFee != null ? `${selectedCommune.deliveryFee} دل` : "على حسب المنطقة"}
                       </strong>
                     </Box>
 
+                    {selectedCommune?.deliveryFee != null && (
+                    <Box sx={{display:"flex",justifyContent:"space-between",alignItems:"center",mt:1,pt:1.5,borderTop:"1px solid #ddd",fontSize:"18px",fontWeight:700}}>
+                      <span>المجموع الكلي</span>
+                      <strong style={{fontSize:"21px",fontWeight:800}}>{Number(product.price) * Math.max(1, Number(quantity) || 1) + Number(selectedCommune.deliveryFee)} دل</strong>
+                    </Box>)}
                     {/* <Box
                     sx={{
                       display: "flex",
