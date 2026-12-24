@@ -183,8 +183,8 @@ export const data = [
     name: "كرسي الصلاة المريح لكبار السن",
     slug: "",
     phone: "",
-    hashprice: "",
-    price: "",
+    hashprice: "845",
+    price: "799",
     delevery: "0",
     clr: [],
     size: [],
@@ -244,5 +244,28 @@ export const data = [
     badge: "",
     description:
       "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
+  },
+  {
+    id: "l-13",
+    sku: "",
+    name: "لعبة الدراجة للأطفال",
+    slug: "",
+    phone: "",
+    hashprice: "289",
+    price: "249",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/13/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/13/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
+    // Optional fields used by the store pages (homepage, /products, cards).
+    // They are additive only — the product page and the order flow never read
+    // them, so the existing behaviour is unchanged.
+    category: "ألعاب أطفال",
+    featured: true,
+    badge: "",
+    description:
+      "دراجة استعراضية تتبدّل بضغطة وحدة من كواد لموطو، تدير الدريفت والويلي والدوران 360، بإضاءة وموسيقى وتحكم عن بعد وشحن سريع. هدية تخلي وليدك يلعب ويتحرك ويبعد على التيليفون. الدفع عند الاستلام.",
   },
 ];
