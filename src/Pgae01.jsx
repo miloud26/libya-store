@@ -37,7 +37,6 @@ export default function Page01() {
 
       <Box className="hero">
         <Box className="visual">
-          <Chip label="الأكثر طلباً" className="badge" />
 
           <img
             src={product.themImg}

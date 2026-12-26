@@ -17,7 +17,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "أساور ذكية",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "سوار ذكي للثنائي: لمسة واحدة ترسل إشارة ضوء واهتزاز للطرف الآخر، مع تطبيق متصل — هدية مناسبة لكل علاقة.",
   },
@@ -60,7 +60,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "ملابس أطفال",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "كمّلي إطلالة طفلك هذا الشتاء بطقم متناسق يجمع بين الأناقة والبساطة! 🤎",
   },
@@ -82,7 +82,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "ملابس أطفال",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "تنورة أطفال بطبقة داخلية مقاومة للماء تساعد على امتصاص البلل والحد من تسرب البول إلى الفراش. تصميم مبطن ومريح، بمقاسين من 3 إلى 5 سنوات ومن 6 إلى 10 سنوات. التوصيل مجاني عند شراء قطعتين.",
   },
@@ -105,7 +105,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "أدوات المطبخ",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "حضّري كويرات اللحم بشكل دائري ومتناسق وبحجم متقارب، مع توفير الوقت والمجهود في تحضير الكفتة والشوربة ووصفاتك المفضلة.",
   },
@@ -128,7 +128,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "ملابس رجالي",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "جيلي رجالي أنيق وعملي، فيه سوستة من قدام وجيبين، يعطيك لوك مرتب ويناسب لبستك اليومية.",
   },
@@ -151,7 +151,7 @@ export const data = [
     // them, so the existing behaviour is unchanged.
     category: "ملابس رجالي",
     featured: true,
-    badge: "الأكثر طلباً",
+    badge: "",
     description:
       "جيلي رجالي أنيق وعملي، فيه سوستة من قدام وجيبين، يعطيك لوك مرتب ويناسب لبستك اليومية.",
   },
