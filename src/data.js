@@ -268,4 +268,27 @@ export const data = [
     description:
       "دراجة استعراضية تتبدّل بضغطة وحدة من كواد لموطو، تدير الدريفت والويلي والدوران 360، بإضاءة وموسيقى وتحكم عن بعد وشحن سريع. هدية تخلي وليدك يلعب ويتحرك ويبعد على التيليفون. الدفع عند الاستلام.",
   },
+  {
+    id: "l-14",
+    sku: "",
+    name: "عباية معطف نسائية طويلة بياقة عريضة",
+    slug: "قصّة واسعة أنيقة بجيبين",
+    phone: "",
+    hashprice: "339",
+    price: "299",
+    delevery: "0",
+    clr: [],
+    size: ["1", "2", "3", "4"],
+    descImag1: `${process.env.PUBLIC_URL}/images/14/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/14/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
+    // Optional fields used by the store pages (homepage, /products, cards).
+    // They are additive only — the product page and the order flow never read
+    // them, so the existing behaviour is unchanged.
+    category: "أزياء نسائية راقية",
+    featured: true,
+    badge: "",
+    description:
+      "عباية معطف نسائية طويلة باللون الرمادي، بياقة عريضة على طراز الترانش وقصّة واسعة مريحة تنسدل بأناقة، مع جيبين أماميين وأكمام طويلة. متوفرة بمقاسات 1 إلى 4. الحجاب في الصور للعرض فقط. الدفع عند الاستلام والتوصيل مجاني عند شراء قطعتين.",
+  },
 ];
