@@ -371,4 +371,24 @@ export const data = [
     description:
       "مطحنة كهربائية 300 واط بغطاء شفاف، تطحن القهوة والبهارات والمكسرات. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
+  {
+    id: "l-19",
+    sku: "",
+    name: "كنكة قهوة كهربائية",
+    slug: "",
+    phone: "",
+    hashprice: "209",
+    price: "169",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/19/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/19/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
+    category: "أجهزة مطبخ",
+    featured: true,
+    badge: "",
+    description:
+      "كنكة قهوة كهربائية تحضر قهوتك برغوة غنية بلا غاز. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
+  },
 ];
