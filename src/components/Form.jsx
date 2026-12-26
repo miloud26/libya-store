@@ -87,12 +87,18 @@ function Form({ id }) {
   const [submitError, setSubmitError] = useState("");
   const [orderCooldown, setOrderCooldown] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showCrossSell, setShowCrossSell] = useState(false);
+  const [showCrossPage, setShowCrossPage] = useState(false);
 
   const phoneInput = useRef(null);
   const isSubmittingRef = useRef(false);
   const navigate = useNavigate();
 
   const product = data.find((item) => item.id === id) || data[0] || {};
+  const crossProduct =
+    product.crossSell && product.crossSellId
+      ? data.find((item) => item.id === product.crossSellId)
+      : null;
 
   const { sku, price, delevery, url, name: title } = product;
 
@@ -145,8 +151,8 @@ function Form({ id }) {
     setOrderCooldown(false);
   }, []);
 
-  const handleSubmitOrder = async (e) => {
-    e.preventDefault();
+  const handleSubmitOrder = async (e, crossAccepted = null) => {
+    if (e) e.preventDefault();
 
     if (isSubmittingRef.current) {
       return;
@@ -179,6 +185,15 @@ function Form({ id }) {
       return;
     }
 
+    // Cross-sell (data.js: crossSell + crossSellId): before the order is
+    // sent, a popup offers the second product. It stays until yes/no.
+    // Yes opens the second product's full page as a scrollable overlay;
+    // ordering from there sends ONE row containing both products.
+    if (crossProduct && crossAccepted === null && (Number(quantity) || 1) === 1) {
+      setShowCrossSell(true);
+      return;
+    }
+
     isSubmittingRef.current = true;
 
     setIsSubmitting(true);
@@ -200,7 +215,10 @@ function Form({ id }) {
       );
 
       formData.append("orderId", orderId);
-      formData.append("product", title);
+      formData.append(
+        "product",
+        crossAccepted && crossProduct ? `${title} + ${crossProduct.name}` : title,
+      );
       formData.append("name", name.trim());
       formData.append("phone", normalizedPhone);
       formData.append("wilaya", selectedZone?.name || sku);
@@ -213,11 +231,13 @@ function Form({ id }) {
       const productQty = selectedOffer === "bundle" ? orderQty * 3 : orderQty;
 
       const productsPrice =
-        selectedOffer === "bundle"
-          ? Number(price) * 2 * orderQty
-          : Number(price) * orderQty;
+        crossAccepted && crossProduct
+          ? Number(price) * orderQty + Number(crossProduct.price)
+          : selectedOffer === "bundle"
+            ? Number(price) * 2 * orderQty
+            : Number(price) * orderQty;
 
-      const deliveryPrice = productQty >= 2 ? 0 : deliveryFee != null
+      const deliveryPrice = crossAccepted || productQty >= 2 ? 0 : deliveryFee != null
         ? Number(deliveryFee)
         : delevery.trim() !== "" && !isNaN(Number(delevery)) ? Number(delevery) : 0;
 
@@ -225,7 +245,11 @@ function Form({ id }) {
 
       formData.append(
         "offer",
-        selectedOffer === "bundle" ? "02 + 01 مجاناً" : "01",
+        crossAccepted && crossProduct
+          ? `عرض خاص: ${title} + ${crossProduct.name}، توصيل مجاني`
+          : selectedOffer === "bundle"
+            ? "02 + 01 مجاناً"
+            : "01",
       );
 
       formData.append("variant", [color, size].filter(Boolean).join("/"));
@@ -264,7 +288,12 @@ function Form({ id }) {
       confirmOrder({
         product: "créme psoriasis",
         quantity: productQty,
-        offer: selectedOffer === "bundle" ? "02 + 01 مجاناً" : "01",
+        offer:
+          crossAccepted && crossProduct
+            ? `عرض خاص: ${title} + ${crossProduct.name}، توصيل مجاني`
+            : selectedOffer === "bundle"
+              ? "02 + 01 مجاناً"
+              : "01",
         total: productsPrice + deliveryPrice,
       });
 
@@ -750,6 +779,78 @@ function Form({ id }) {
               </form>
             </Box>
           )}
+        </Box>
+      )}
+      {showCrossSell && crossProduct && (
+        <Box dir="rtl" sx={{ position: "fixed", inset: 0, zIndex: 2000, backgroundColor: "rgba(10,18,38,0.72)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "12px" }}>
+          <Box sx={{ width: "min(94vw, 520px)", maxHeight: "94dvh", overflowY: "auto", background: "linear-gradient(165deg, #fffaf2 0%, #fdeeda 55%, #fbe3c2 100%)", borderRadius: "26px", border: "2px solid #e8a34c", boxShadow: "0 30px 80px rgba(0,0,0,0.45)", padding: { xs: "18px 16px 20px", sm: "26px 28px 28px" }, textAlign: "center" }}>
+            <Typography sx={{ fontSize: { xs: "15px", sm: "17px" }, fontWeight: 800, color: "#b96a12" }}>عرض خاص لك وحدك</Typography>
+            <Typography sx={{ fontSize: { xs: "25px", sm: "33px" }, fontWeight: 900, color: "#0d264c", lineHeight: 1.3, marginTop: "6px" }}>
+              أكمل قهوتك مع
+              <br />
+              {crossProduct.name}
+            </Typography>
+            <Box component="img" src={crossProduct.themImg} alt={crossProduct.name} sx={{ width: "min(62vw, 300px)", height: "auto", borderRadius: "20px", margin: "14px auto 4px", display: "block", boxShadow: "0 14px 34px rgba(13,38,76,0.25)" }} />
+            <Typography sx={{ fontSize: { xs: "16px", sm: "18px" }, fontWeight: 700, color: "#4a3520", lineHeight: 1.7 }}>
+              المنتجان معًا بـ {Number(price) + Number(crossProduct.price)} دل
+              <br />
+              والتوصيل مجاني، والدفع عند الاستلام
+            </Typography>
+            <Button type="button" disabled={isSubmitting} onClick={() => { setShowCrossSell(false); setShowCrossPage(true); }} sx={{ width: "100%", minHeight: "56px", marginTop: "16px", borderRadius: "16px", background: "linear-gradient(90deg, #e87420, #f59e0b)", color: "#fff", fontSize: { xs: "17px", sm: "19px" }, fontWeight: 900, boxShadow: "0 12px 26px rgba(232,116,32,0.4)", "&:hover": { background: "linear-gradient(90deg, #d9651a, #e88f06)" } }}>
+              نعم، أرني المنتج الثاني
+            </Button>
+            <Button type="button" disabled={isSubmitting} onClick={() => { setShowCrossSell(false); handleSubmitOrder(null, false); }} sx={{ width: "100%", minHeight: "50px", marginTop: "10px", borderRadius: "16px", border: "2px solid #0d264c", color: "#0d264c", backgroundColor: "transparent", fontSize: { xs: "15px", sm: "16px" }, fontWeight: 800 }}>
+              لا شكرًا، أكمل طلبي كما هو
+            </Button>
+          </Box>
+        </Box>
+      )}
+
+      {showCrossPage && crossProduct && (
+        <Box dir="rtl" sx={{ position: "fixed", inset: 0, zIndex: 2100, backgroundColor: "#fdf6ea", overflowY: "auto" }}>
+          <Box sx={{ maxWidth: "860px", margin: "0 auto", padding: { xs: "16px 14px 110px", sm: "28px 24px 120px" }, textAlign: "center" }}>
+            <Typography sx={{ fontSize: "15px", fontWeight: 800, color: "#b96a12" }}>عرض خاص: المنتجان معًا والتوصيل مجاني</Typography>
+            <Typography component="h2" sx={{ fontSize: { xs: "30px", sm: "42px" }, fontWeight: 900, color: "#0d264c", lineHeight: 1.3, marginTop: "8px" }}>
+              {crossProduct.name}
+            </Typography>
+            <Typography sx={{ fontSize: { xs: "20px", sm: "24px" }, fontWeight: 800, color: "#b96a12", marginTop: "8px" }}>
+              {crossProduct.price} دل
+              {crossProduct.hashprice ? (
+                <span style={{ color: "#9a8a76", textDecoration: "line-through", marginInlineStart: "12px", fontSize: "0.8em" }}>
+                  {crossProduct.hashprice} دل
+                </span>
+              ) : null}
+            </Typography>
+            <Box component="img" src={crossProduct.themImg} alt={crossProduct.name} sx={{ width: "min(92vw, 560px)", height: "auto", borderRadius: "24px", margin: "16px auto", display: "block", boxShadow: "0 18px 44px rgba(13,38,76,0.22)" }} />
+            <Typography sx={{ fontSize: { xs: "16px", sm: "18px" }, fontWeight: 700, color: "#4a3520", lineHeight: 1.8 }}>
+              {crossProduct.description}
+            </Typography>
+            <Box sx={{ backgroundColor: "#fff", border: "1px solid #ecd9ba", borderRadius: "18px", padding: "16px", margin: "18px auto 0", textAlign: "right" }}>
+              <Typography sx={{ fontWeight: 900, color: "#0d264c", fontSize: "17px", marginBottom: "8px" }}>بياناتك جاهزة، لا تعيد إدخالها</Typography>
+              <Typography sx={{ color: "#4a3520", lineHeight: 1.9, fontSize: "15px" }}>
+                الاسم: {name}
+                <br />
+                الهاتف: {normalizedPhone}
+                <br />
+                المنطقة: {selectedZone?.name}{commune ? ` - ${commune}` : ""}
+                <br />
+                طلبك: {title} + {crossProduct.name}
+                <br />
+                المجموع: {Number(price) + Number(crossProduct.price)} دل والتوصيل مجاني، الدفع عند الاستلام
+              </Typography>
+            </Box>
+            <Box component="img" src={crossProduct.descImag1} alt="تفاصيل المنتج الثاني" loading="lazy" sx={{ width: "100%", height: "auto", borderRadius: "20px", margin: "18px auto 0", display: "block" }} />
+          </Box>
+          <Box sx={{ position: "fixed", bottom: 0, insetInline: 0, zIndex: 2200, backgroundColor: "rgba(253,246,234,0.96)", backdropFilter: "blur(8px)", borderTop: "1px solid #ecd9ba", padding: "12px 14px calc(12px + env(safe-area-inset-bottom))" }}>
+            <Box sx={{ maxWidth: "860px", margin: "0 auto" }}>
+              <Button type="button" disabled={isSubmitting} onClick={() => handleSubmitOrder(null, true)} sx={{ width: "100%", minHeight: "58px", borderRadius: "16px", background: "linear-gradient(90deg, #e87420, #f59e0b)", color: "#fff", fontSize: { xs: "16px", sm: "19px" }, fontWeight: 900, boxShadow: "0 12px 26px rgba(232,116,32,0.4)", "&:hover": { background: "linear-gradient(90deg, #d9651a, #e88f06)" } }}>
+                {isSubmitting ? "جاري إرسال الطلب..." : `اطلب المنتجين معًا بـ ${Number(price) + Number(crossProduct.price)} دل والتوصيل مجاني`}
+              </Button>
+              <Button type="button" disabled={isSubmitting} onClick={() => { setShowCrossPage(false); handleSubmitOrder(null, false); }} sx={{ width: "100%", minHeight: "46px", marginTop: "8px", borderRadius: "14px", border: "2px solid #0d264c", color: "#0d264c", backgroundColor: "transparent", fontSize: "15px", fontWeight: 800 }}>
+                لا، أكمل بطلبي الأول فقط
+              </Button>
+            </Box>
+          </Box>
         </Box>
       )}
     </Box>

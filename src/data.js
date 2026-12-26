@@ -18,6 +18,8 @@ export const data = [
     category: "أساور ذكية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "سوار ذكي للثنائي: لمسة واحدة ترسل إشارة ضوء واهتزاز للطرف الآخر، مع تطبيق متصل — هدية مناسبة لكل علاقة.",
   },
@@ -61,6 +63,8 @@ export const data = [
     category: "ملابس أطفال",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "كمّلي إطلالة طفلك هذا الشتاء بطقم متناسق يجمع بين الأناقة والبساطة! 🤎",
   },
@@ -83,6 +87,8 @@ export const data = [
     category: "ملابس أطفال",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "تنورة أطفال بطبقة داخلية مقاومة للماء تساعد على امتصاص البلل والحد من تسرب البول إلى الفراش. تصميم مبطن ومريح، بمقاسين من 3 إلى 5 سنوات ومن 6 إلى 10 سنوات. التوصيل مجاني عند شراء قطعتين.",
   },
@@ -106,6 +112,8 @@ export const data = [
     category: "أدوات المطبخ",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "حضّري كويرات اللحم بشكل دائري ومتناسق وبحجم متقارب، مع توفير الوقت والمجهود في تحضير الكفتة والشوربة ووصفاتك المفضلة.",
   },
@@ -129,6 +137,8 @@ export const data = [
     category: "ملابس رجالي",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "جيلي رجالي أنيق وعملي، فيه سوستة من قدام وجيبين، يعطيك لوك مرتب ويناسب لبستك اليومية.",
   },
@@ -152,6 +162,8 @@ export const data = [
     category: "ملابس رجالي",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "جيلي رجالي أنيق وعملي، فيه سوستة من قدام وجيبين، يعطيك لوك مرتب ويناسب لبستك اليومية.",
   },
@@ -174,6 +186,8 @@ export const data = [
     category: "إكسسوارات",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "نظارات قراءة أنيقة بإطار معدني فضي وعدسات تساعد على حجب الضوء الأزرق، بتصميم قابل للطي وخفيف الوزن، تأتي مع علبة عملية للحفظ والتنقل. متوفرة بدرجات قراءة متعددة من +100 إلى +400.",
   },
@@ -197,6 +211,8 @@ export const data = [
     category: "ألعاب الأطفال",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "وفر الراحة لوالديك أثناء الصلاة مع كرسي صلاة بتصميم عملي وأنيق ❤️",
   },
@@ -219,6 +235,8 @@ export const data = [
     category: "أدوات منزلية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
   },
@@ -242,6 +260,8 @@ export const data = [
     category: "أزياء نسائية راقية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "حامل ملابس عملي بأذرع خشبية متعددة للتعليق، تصميم دوّار يساعدك على تنظيم الملابس والمناشف واستغلال المساحة، مع قاعدة ثلاثية وتصميم قابل للطي والتخزين.",
   },
@@ -265,6 +285,8 @@ export const data = [
     category: "ألعاب أطفال",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "دراجة استعراضية تتبدّل بضغطة وحدة من كواد لموطو، تدير الدريفت والويلي والدوران 360، بإضاءة وموسيقى وتحكم عن بعد وشحن سريع. هدية تخلي وليدك يلعب ويتحرك ويبعد على التيليفون. الدفع عند الاستلام.",
   },
@@ -288,6 +310,8 @@ export const data = [
     category: "أزياء نسائية راقية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "عباية معطف نسائية طويلة باللون الرمادي، واسعة ومريحة، فيها جيبين. المقاسات من 1 إلى 4. الحجاب في الصور للعرض فقط. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
@@ -308,6 +332,8 @@ export const data = [
     category: "أزياء نسائية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "عباية نسائية طويلة باللون الأزرق، واسعة ومريحة. المقاسات من 1 إلى 4. الحجاب في الصور للعرض فقط. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
@@ -328,6 +354,8 @@ export const data = [
     category: "أزياء نسائية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "عباية نسائية طويلة باللون الرمادي الفاتح، واسعة ومريحة وفيها حزام. المقاسات من 1 إلى 4. الحجاب في الصور للعرض فقط. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
@@ -348,6 +376,8 @@ export const data = [
     category: "أزياء نسائية",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "عباية نسائية طويلة باللون العنابي، واسعة ومريحة. المقاسات من 1 إلى 4. الحجاب في الصور للعرض فقط. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
@@ -368,6 +398,8 @@ export const data = [
     category: "أجهزة مطبخ",
     featured: true,
     badge: "",
+    crossSell: true,
+    crossSellId: "l-19",
     description:
       "مطحنة كهربائية 300 واط بغطاء شفاف، تطحن القهوة والبهارات والمكسرات. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
@@ -388,6 +420,8 @@ export const data = [
     category: "أجهزة مطبخ",
     featured: true,
     badge: "",
+    crossSell: false,
+    crossSellId: "",
     description:
       "كنكة قهوة كهربائية تحضر قهوتك برغوة غنية بلا غاز. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
