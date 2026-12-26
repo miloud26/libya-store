@@ -44,16 +44,19 @@ async function main() {
     { input: { active: true, service: { serviceId: SERVICE_ID, fromZoneId: SENDER_ZONE_ID, fromSubzoneId: SENDER_SUBZONE_ID, customerTypeCode: 'MERCHANT' } } },
     token,
   );
+  // قائمة أسعار العميل فقط: المناطق الداخلية للشركة (دخل الشركة…) ليست
+  // مناطق توصيل للزبون ولا تدخل فورم المتجر أبدًا.
+  const isInternalZone = (name) => /^دخل الشرك/.test(String(name || '').trim());
   const zones = [];
-  for (const zone of zonesData.listZonesDropdown || []) {
+  for (const zone of (zonesData.listZonesDropdown || []).filter((z) => !isInternalZone(z.name))) {
     const subs = await gql(
       'query($input: FilterZonesInput){ listZonesDropdown(input:$input){ id name } }',
       { input: { active: true, parentId: zone.id } },
       token,
     );
-    const communes = [];
+    const subzones = [];
     for (const sub of subs.listZonesDropdown || []) {
-      let deliveryFee = null;
+      let fee = null;
       try {
         const fees = await gql(
           'query($input: CalculateShipmentFeesInput!){ calculateShipmentFees(input:$input){ delivery weight collection total } }',
@@ -61,20 +64,21 @@ async function main() {
           token,
         );
         const f = fees.calculateShipmentFees;
-        deliveryFee = (f.delivery || 0) + (f.weight || 0) + (f.collection || 0);
+        fee = (f.delivery || 0) + (f.weight || 0) + (f.collection || 0);
       } catch (e) {
         console.warn(`رسوم ${zone.name}/${sub.name}: ${e.message}`);
       }
-      communes.push({ id: sub.id, name: sub.name, deliveryFee });
+      // فرعية بلا سعر في قائمة أسعار العميل = غير مدعومة، لا تُعرض.
+      if (typeof fee === 'number' && fee > 0) subzones.push({ id: sub.id, name: sub.name, fee });
     }
-    zones.push({ id: zone.id, name: zone.name, communes });
-    console.log(`${zone.name}: ${communes.length} بلدية`);
+    if (subzones.length) zones.push({ id: zone.id, name: zone.name, subzones });
+    console.log(`${zone.name}: ${subzones.length} منطقة فرعية مدعومة`);
   }
 
   const out = { extractedAt: new Date().toISOString(), serviceId: SERVICE_ID, senderZoneId: SENDER_ZONE_ID, zones };
   const dest = path.join(__dirname, '..', 'src', 'deliveryZones.json');
   fs.writeFileSync(dest, JSON.stringify(out, null, 1));
-  console.log(`حُفظ ${zones.length} ولاية في ${dest}`);
+  console.log(`حُفظ ${zones.length} منطقة / ${zones.reduce((n, z) => n + z.subzones.length, 0)} فرعية في ${dest}`);
 }
 
 main().catch((e) => { console.error(e.message); process.exit(1); });
