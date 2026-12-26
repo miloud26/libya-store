@@ -425,4 +425,26 @@ export const data = [
     description:
       "كنكة قهوة كهربائية تحضر قهوتك برغوة غنية بلا غاز. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
   },
+  {
+    id: "l-20",
+    sku: "",
+    name: "لاسلكي أطفال بالفيديو",
+    slug: "",
+    phone: "",
+    hashprice: "339",
+    price: "299",
+    delevery: "0",
+    clr: [],
+    size: [],
+    descImag1: `${process.env.PUBLIC_URL}/images/20/desc.webp`,
+    themImg: `${process.env.PUBLIC_URL}/images/20/th.webp`,
+    url: "https://script.google.com/macros/s/AKfycbxsOMuP8E35jl3UyRn9Hk6h-mR9-oOe4PXwz7ALb4b1E_Ym-ZKGJvwKrszW5me2q5tFwQ/exec",
+    category: "ألعاب أطفال",
+    featured: true,
+    badge: "",
+    crossSell: false,
+    crossSellId: "",
+    description:
+      "لاسلكي أطفال بالفيديو، زوج أجهزة بمكالمة صوت وصورة بلا إنترنت ولا شريحة. الدفع عند الاستلام، والتوصيل مجاني عند شراء قطعتين.",
+  },
 ];
