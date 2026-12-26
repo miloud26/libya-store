@@ -99,6 +99,12 @@ function Form({ id }) {
     product.crossSell && product.crossSellId
       ? data.find((item) => item.id === product.crossSellId)
       : null;
+  // The two-pieces free-delivery banner never shows on a product that has a
+  // cross-sell, nor on a product that is itself another product's cross-sell.
+  const isCrossSellTarget = data.some(
+    (item) => item.crossSell && item.crossSellId === id,
+  );
+  const showTwoPiecesBanner = !crossProduct && !isCrossSellTarget;
 
   const { sku, price, delevery, url, name: title } = product;
 
@@ -538,6 +544,7 @@ function Form({ id }) {
                       direction: "rtl",
                     }}
                   >
+                    {showTwoPiecesBanner && (
                     <Box>
                       <div
                         dir="rtl"
@@ -615,6 +622,7 @@ function Form({ id }) {
                         </style>
                       </div>
                     </Box>
+                    )}
 
                     <Box
                       sx={{
