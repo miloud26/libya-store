@@ -208,13 +208,13 @@ export const data = [
     // Optional fields used by the store pages (homepage, /products, cards).
     // They are additive only — the product page and the order flow never read
     // them, so the existing behaviour is unchanged.
-    category: "ألعاب الأطفال",
+    category: "أدوات منزلية",
     featured: true,
     badge: "",
     crossSell: false,
     crossSellId: "",
     description:
-      "وفر الراحة لوالديك أثناء الصلاة مع كرسي صلاة بتصميم عملي وأنيق ❤️",
+      "كرسي صلاة رمادي مخملي بظهر دائري ومساند وجيب جانبي للمصحف، هدية عملية للوالدين لصلاة أريح واستقلالية أكبر.",
   },
   {
     id: "l-11",

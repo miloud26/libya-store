@@ -66,3 +66,48 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .thank-you-note{margin:18px 0 0!important;color:#8d7865;font-size:14px!important;line-height:1.8!important}
 .thank-you-cta{margin-top:26px!important;text-decoration:none!important}
 @media(max-width:480px){.thank-you-wrap{padding:28px 15px 48px}.thank-you-card{padding:28px 18px!important;border-radius:14px!important}.success-mark{width:72px;height:72px;margin-bottom:18px}.success-mark svg{font-size:44px}.thank-you-title{font-size:23px!important}.thank-you-text{font-size:16px!important}.thank-you-summary{padding:14px 16px}}
+
+/* l-10 prayer chair landing */
+.l10{background:#f7f3ec}
+.l10-topbar{background:#20302a}
+.l10-hero{width:min(760px,100%);margin:0 auto;padding:26px 18px 8px;text-align:center}
+.l10-eyebrow{color:#8a6d1f;font-weight:800;margin:0 0 6px}
+.l10-hero h1{margin:0 0 10px;font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.25;color:#20302a}
+.l10-lead{margin:0 auto 18px;max-width:560px;font-size:17px;line-height:1.9;color:#5c554b}
+.l10-photo{margin:0;border-radius:20px;overflow:hidden;border:1px solid #e4d9c8;background:#fff;box-shadow:0 16px 40px rgba(32,48,42,.12)}
+.l10-photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.l10-photo figcaption{padding:10px;font-weight:800;color:#20302a;background:#efe7d8}
+.l10-price-card{margin:18px 0 6px;padding:20px 16px;border-radius:18px;background:#fff;border:1px solid #e4d9c8;box-shadow:0 14px 34px rgba(32,48,42,.1)}
+.l10-price-row{display:flex;align-items:baseline;justify-content:center;gap:14px}
+.l10-price-row strong{font-size:2.4rem;color:#20302a}
+.l10-old{color:#9c9187;text-decoration:line-through;font-size:18px}
+.l10-totals{list-style:none;margin:14px 0;padding:0;text-align:right}
+.l10-totals li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid #f0e7d8;font-size:15px}
+.l10-totals .l10-best{background:#eef5ee;border-radius:10px;font-weight:800}
+.l10-cta{width:100%;min-height:54px;border:0;border-radius:12px;background:#b8860b;color:#fff;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 12px 24px rgba(184,134,11,.3)}
+.l10-cta:hover{background:#9a7009}
+.l10-note{color:#76675d;font-size:14px;line-height:1.8}
+.l10-section{width:min(760px,100%);margin:0 auto;padding:26px 18px 4px}
+.l10-section h2{text-align:center;color:#20302a;font-size:26px;margin:0 0 16px}
+.l10-benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.l10-benefits article{background:#fff;border:1px solid #e4d9c8;border-radius:16px;padding:16px;text-align:center}
+.l10-benefits span{font-size:30px}
+.l10-benefits h3{margin:8px 0 6px;color:#20302a}
+.l10-benefits p{margin:0;color:#5c554b;line-height:1.85;font-size:15px}
+.l10-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.l10-steps li{background:#20302a;color:#fff;border-radius:16px;padding:16px;text-align:center}
+.l10-steps b{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:#b8860b;font-size:17px}
+.l10-steps p{margin:10px 0 0;line-height:1.85;font-size:15px}
+.l10-offers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.l10-offers article{position:relative;background:#fff;border:1px solid #e4d9c8;border-radius:16px;padding:20px 14px;text-align:center}
+.l10-offers .l10-offer-best{border:2px solid #b8860b;background:#fffaf0}
+.l10-offer-tag{position:absolute;top:-12px;right:14px;background:#b8860b;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800}
+.l10-offers h3{margin:4px 0;color:#20302a}
+.l10-offers strong{font-size:1.9rem;color:#20302a}
+.l10-offers p{color:#5c554b;line-height:1.8;margin:6px 0}
+.l10-offer-total{font-weight:800;color:#20302a!important}
+.l10-content{width:min(760px,100%);padding-top:22px}
+.l10-faq details{background:#fff;border:1px solid #e4d9c8;border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.l10-faq summary{font-weight:800;color:#20302a;cursor:pointer}
+.l10-faq p{color:#5c554b;line-height:1.85;margin:8px 0 0}
+@media(max-width:560px){.l10-benefits,.l10-offers{grid-template-columns:1fr}.l10-steps ol{grid-template-columns:1fr}.l10-totals li{flex-direction:column;gap:2px}}
